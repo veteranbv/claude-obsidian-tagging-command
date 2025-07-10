@@ -1,4 +1,4 @@
-# Claude Obsidian Tagging Command 🤖🔖
+# Claude Obsidian Tagging Command
 
 *A zero‑setup extension that lets Claude Code **auto‑tag** any
 Obsidian note—and lets you add extra tags on the fly.*
