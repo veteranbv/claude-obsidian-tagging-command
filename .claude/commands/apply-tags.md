@@ -1,3 +1,8 @@
+---
+description: Tag one note with tags from TAGS.md
+argument-hint: "[@note] [tag ...]"
+---
+
 # /apply-tags
 
 Automatically tag a note **and/or** accept tags supplied by the user.
@@ -13,41 +18,52 @@ Automatically tag a note **and/or** accept tags supplied by the user.
 # 2 – auto‑tag + explicit extras
 /apply-tags status/draft priority/p2
 
-# 3 – run on a specific file
-@2025-07-09-Scott-Henry-Exec-Coach /apply-tags domain/work type/meeting
-````
+# 3: a specific note. The command comes first.
+/apply-tags @2025-07-09-exec-coach.md domain/work type/meeting
+```
 
 ---
 
 ## Task Claude MUST Perform
 
 1. **Target note**
-   • If invoked with `@NoteName`, load that file.
-   • Else use the *last file modified* this session.
+   • If `$ARGUMENTS` names a note with `@`, use that file.
+   • Else use the last note edited in this session. `TAGS.md` is not a note.
+   • If there is none, ask which note to tag. Do not choose one, and change nothing until the user answers.
 
-2. **Load `/TAGS.md`** and build the allow‑list, including
+2. **Load `TAGS.md`** from the vault root and build the allow‑list, including
    • every bullet in the catalogue
    • dynamic patterns `#person/<slug>` and `#year/<yyyy>`.
 
 3. **Collect candidate tags**
-   *3‑a User‑supplied* – read the space‑separated list in `$ARGUMENTS`.
+   *3‑a User‑supplied*: every word in `$ARGUMENTS` except the note. A leading `#` is optional.
    *3‑b AI‑suggested* – scan the note’s title, headings, and body:
    ‑ identify frequent nouns / named entities
    ‑ map matches to the allow‑list
    ‑ pick up to **5** highest‑relevance tags.
 
-4. **Merge**
-   • Combine user + AI tags.
+4. **Validate**
+   • Leave out any user tag that is not in the allow‑list and report it as skipped. The user can add it to `TAGS.md` first.
+
+5. **Merge**
+   • Start with the tags already on the note and keep all of them, also those that are not in `TAGS.md`.
+   • Add the user tags, then the AI tags.
    • Lower‑case, kebab‑case.
    • Deduplicate, alphabetise.
-   • Enforce **max 10 tags**; if over limit, drop lowest‑relevance AI tags until ≤10.
-
-5. **Validate**
-   • Any tag not in the allow‑list → prompt the user to update `TAGS.md` or re‑enter.
+   • Enforce **max 10 tags**: drop the lowest‑relevance AI tags first. If there are still more than 10, ask the user which to drop and change nothing.
 
 6. **Write**
-   • Ensure YAML front‑matter exists (`--- tags: [] ---`).
-   • Replace the `tags:` array with the merged list.
+   • Set only `tags:` in the YAML front‑matter and keep every other key. Create the front‑matter at the top if there is none:
+
+     ```yaml
+     ---
+     tags:
+       - domain/work
+       - status/draft
+     ---
+     ```
+
+   • Write tags without `#`, which starts a comment in YAML.
    • Do **not** touch body content.
 
 7. **Confirm**

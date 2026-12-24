@@ -23,7 +23,7 @@ claude-obsidian-tagging-command/
 | Feature                              | Details |
 |--------------------------------------|---------|
 | **Automatic tagging** *(default)*    | Claude analyses the note, chooses up to **5** relevant tags from `TAGS.md`. |
-| **Explicit override**                | Pass tags in the command line; Claude merges & validates them. |
+| **Explicit override**                | Pass tags in the command line; Claude validates them and adds them to the tags the note already has. |
 | **Hierarchy & patterns**             | Supports nested tags (`parent/child`) and dynamic `#person/<name>`, `#year/<yyyy>`. |
 | **Hard guard‑rails**                 | Unknown tags rejected; total tags capped at **10**. |
 | **Non‑destructive**                  | Edits *only* YAML front‑matter—content stays intact. |
@@ -66,8 +66,11 @@ claude-obsidian-tagging-command/
    *Specific file*
 
    ```text
-   @2025-07-09-exec-coach /apply-tags domain/work type/meeting
+   /apply-tags @2025-07-09-exec-coach.md domain/work type/meeting
    ```
+
+   The command has to come first. Without a note, Claude uses the last note you
+   edited in this session, or asks.
 
 Claude will confirm which tags were applied, skipped, or rejected.
 
@@ -92,8 +95,8 @@ Edit that file first when you need new tags.
 
 | Need                           | Action                                                               |
 | ------------------------------ | -------------------------------------------------------------------- |
-| **Add a new topic or domain**  | Insert it in `TAGS.md`, commit, then use `/apply-tags`.              |
-| **Raise/lower tag cap**        | Edit the rule comment in `TAGS.md` *and* step 4 in `apply-tags.md`.  |
+| **Add a new topic or domain**  | Insert it in `TAGS.md`, commit, then use `/apply-tags @note.md`.     |
+| **Raise/lower tag cap**        | Edit the rule comment in `TAGS.md` *and* step 5 in `apply-tags.md`.  |
 | **Remove personal extensions** | Delete the “Custom Extensions” block in `TAGS.md` before publishing. |
 
 ---
