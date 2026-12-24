@@ -23,7 +23,7 @@ claude-obsidian-tagging-command/
 | Feature                              | Details |
 |--------------------------------------|---------|
 | **Automatic tagging** *(default)*    | Claude analyses the note, chooses up to **5** relevant tags from `TAGS.md`. |
-| **Explicit override**                | Pass tags in the command line; Claude validates them and adds them to the tags the note already has. |
+| **Explicit override**                | Pass tags in the command line; Claude validates them and adds them to the tags the note already has, which keep their spelling. |
 | **Hierarchy & patterns**             | Supports nested tags (`parent/child`) and dynamic `#person/<name>`, `#year/<yyyy>`. |
 | **Hard guard‑rails**                 | Unknown tags rejected; total tags capped at **10**. |
 | **Non‑destructive**                  | Edits *only* YAML front‑matter—content stays intact. |

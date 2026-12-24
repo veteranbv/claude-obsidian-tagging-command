@@ -46,10 +46,9 @@ Automatically tag a note **and/or** accept tags supplied by the user.
    • Leave out any user tag that is not in the allow‑list and report it as skipped. The user can add it to `TAGS.md` first.
 
 5. **Merge**
-   • Start with the tags already on the note and keep all of them, also those that are not in `TAGS.md`.
-   • Add the user tags, then the AI tags.
-   • Lower‑case, kebab‑case.
-   • Deduplicate, alphabetise.
+   • Start with the tags already on the note. Keep every one exactly as it is written, also those that are not in `TAGS.md`. To Obsidian `project-alpha` is another tag than `projectAlpha`.
+   • Add the user tags, then the AI tags. Write only these in lower‑case and kebab‑case.
+   • Deduplicate, ignoring case, and keep the spelling the note already has. Alphabetise.
    • Enforce **max 10 tags**: drop the lowest‑relevance AI tags first. If there are still more than 10, ask the user which to drop and change nothing.
 
 6. **Write**
