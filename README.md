@@ -80,7 +80,8 @@ Claude will confirm which tags were applied, skipped, or rejected.
 
 * **lower‑case** · **kebab‑case**
 * hierarchy uses `/` → `#topic/ai`
-* max **5** auto + **10** total after merge
+* max **5** auto + **10** total after merge. Tags the note already has count toward the 5 if they fit its text
+* tags in the text of a note stay there and do not count
 * dynamic patterns allowed:
 
   * `#person/<first-last>`
