@@ -68,6 +68,8 @@ Pattern → `#person/<first-last>`
 
 ## 7. Time‑Frame
 
+Pattern → `#year/<yyyy>`, also for years that are not in this list
+
 * #year/2024
 * #year/2025
 * #year/2026
