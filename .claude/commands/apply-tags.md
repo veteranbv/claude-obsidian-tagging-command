@@ -47,6 +47,7 @@ Automatically tag a note **and/or** accept tags supplied by the user.
 
 5. **Merge**
    • Start with the tags in the note’s front‑matter. Keep every one exactly as it is written, also those that are not in `TAGS.md`. To Obsidian `project-alpha` is another tag than `projectAlpha`.
+   • Replace existing tags only in `status/` and `priority/`: when a validated user tag starts with `status/` or `priority/`, drop any existing front‑matter tag in that same group (matching the prefix case‑insensitively) before adding it. Never add an AI tag in `status/` or `priority/` when that group already has a kept front‑matter tag or a validated user tag, and pick at most one AI tag for each of those two groups otherwise.
    • Tags in the body stay there. Do not copy them, and do not count them.
    • Add the user tags, then the AI tags. Write only these in lower‑case and kebab‑case.
    • Deduplicate, ignoring case, and keep the spelling the note already has. Alphabetise.

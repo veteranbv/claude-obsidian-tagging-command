@@ -23,7 +23,7 @@ claude-obsidian-tagging-command/
 | Feature                              | Details |
 |--------------------------------------|---------|
 | **Automatic tagging** *(default)*    | Claude analyses the note, chooses up to **5** relevant tags from `TAGS.md`. |
-| **Explicit override**                | Pass tags in the command line; Claude validates them and adds them to the tags the note already has, which keep their spelling. |
+| **Explicit override**                | Pass tags in the command line; Claude validates them and adds them to the tags the note already has (keeping their spelling), replacing an existing `status/` or `priority/` tag when you pass a new one in that group. |
 | **Hierarchy & patterns**             | Supports nested tags (`parent/child`) and dynamic `#person/<name>`, `#year/<yyyy>`. |
 | **Hard guard‑rails**                 | Unknown tags rejected; total tags capped at **10**. |
 | **Non‑destructive**                  | Edits *only* YAML front‑matter—content stays intact. |
@@ -87,6 +87,7 @@ Claude will confirm which tags were applied, skipped, or rejected.
 * **lower‑case** · **kebab‑case**
 * hierarchy uses `/` → `#topic/ai`
 * max **5** auto + **10** total after merge. Tags the note already has count toward the 5 if they fit its text
+* a validated `status/` or `priority/` tag replaces an existing tag in that group; other groups keep existing tags
 * tags in the text of a note stay there and do not count
 * dynamic patterns allowed:
 
@@ -113,7 +114,6 @@ Edit that file first when you need new tags.
 | Plugin           | Purpose                                |
 | ---------------- | -------------------------------------- |
 | **Tag Wrangler** | Bulk rename / merge tags across vault. |
-| **Front Matter** | YAML autocompletion to avoid typos.    |
 | **Dataview**     | Build dashboards & queries by tag.     |
 
 ---
