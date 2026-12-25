@@ -27,7 +27,7 @@ Automatically tag a note **and/or** accept tags supplied by the user.
 ## Task Claude MUST Perform
 
 1. **Target note**
-   • If `$ARGUMENTS` names a note with `@`, use that file.
+   • If `$ARGUMENTS` names a note with `@`, use that file. Only a `.md` file is a note. For any other file, say so and change nothing.
    • Else use the last note edited in this session. `TAGS.md` is not a note.
    • If there is none, ask which note to tag. Do not choose one, and change nothing until the user answers.
 
@@ -40,13 +40,14 @@ Automatically tag a note **and/or** accept tags supplied by the user.
    *3‑b AI‑suggested* – scan the note’s title, headings, and body:
    ‑ identify frequent nouns / named entities
    ‑ map matches to the allow‑list
-   ‑ pick up to **5** highest‑relevance tags.
+   ‑ pick up to **5** highest‑relevance tags. Tags the note already has count toward the five if they fit its text. If there are five of them, pick none.
 
 4. **Validate**
    • Leave out any user tag that is not in the allow‑list and report it as skipped. The user can add it to `TAGS.md` first.
 
 5. **Merge**
-   • Start with the tags already on the note. Keep every one exactly as it is written, also those that are not in `TAGS.md`. To Obsidian `project-alpha` is another tag than `projectAlpha`.
+   • Start with the tags in the note’s front‑matter. Keep every one exactly as it is written, also those that are not in `TAGS.md`. To Obsidian `project-alpha` is another tag than `projectAlpha`.
+   • Tags in the body stay there. Do not copy them, and do not count them.
    • Add the user tags, then the AI tags. Write only these in lower‑case and kebab‑case.
    • Deduplicate, ignoring case, and keep the spelling the note already has. Alphabetise.
    • Enforce **max 10 tags**: drop the lowest‑relevance AI tags first. If there are still more than 10, ask the user which to drop and change nothing.
