@@ -12,8 +12,8 @@ claude-obsidian-tagging-command/
 ├─ README.md          ← you are here
 ├─ TAGS.md            ← single source of truth for all tags
 └─ .claude/
-└─ commands/
-└─ apply-tags.md  ← one command, both auto & manual
+   └─ commands/
+      └─ apply-tags.md  ← one command, both auto & manual
 ```
 
 ---
@@ -34,22 +34,28 @@ claude-obsidian-tagging-command/
 ## Quick Start
 
 1. **Clone or download** this repo.
-2. Copy the files into your vault root:
+2. Copy the tag list into your vault root. Do this only once, because it
+   replaces a `TAGS.md` that is already there, with all the tags you added:
 
    ```bash
    cp TAGS.md <vault>/
+   ```
+
+3. Copy the command. Repeat this step when you want a newer version:
+
+   ```bash
    mkdir -p <vault>/.claude/commands
    cp .claude/commands/apply-tags.md <vault>/.claude/commands/
    ```
 
-3. Start Claude Code in the vault:
+4. Start Claude Code in the vault:
 
    ```bash
    cd <vault>
    claude
    ```
 
-4. Tag a note:
+5. Tag a note:
 
    *Automatic*
 
